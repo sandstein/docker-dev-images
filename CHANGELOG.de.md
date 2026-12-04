@@ -4,6 +4,12 @@ Alle wichtigen Änderungen an den Images und am Build. Die Versionen sind die Re
 GitHub-Actions-Build auf [Docker Hub](https://hub.docker.com/u/sandstein) veröffentlicht.
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## 26.12.04
+
+### Behoben
+- Der Build wird nach einem Fehler einmal wiederholt. Ein vorübergehender PECL-Ausfall ("Package "solr" does not have
+  REST info xml available") hatte den wöchentlichen Build von `php:cli-8.3` auf amd64 abgebrochen.
+
 ## 26.11.23
 
 ### Neu
