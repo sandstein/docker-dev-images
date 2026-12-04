@@ -4,6 +4,12 @@ All notable changes to the images and the build. Versions are the release tags (
 [Docker Hub](https://hub.docker.com/u/sandstein) by the GitHub Actions build.
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 26.12.04
+
+### Fixed
+- The build retries once after a failure. A temporary PECL outage ("Package "solr" does not have REST info xml
+  available") stopped the weekly build of `php:cli-8.3` on amd64.
+
 ## 26.11.23
 
 ### Added

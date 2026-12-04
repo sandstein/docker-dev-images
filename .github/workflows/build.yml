@@ -86,8 +86,14 @@ jobs:
           TAGS_FILE: tags.txt
           TARGETS: ${{ matrix.target.targets }}
         run: |
+          # One retry: downloads (e.g. PECL via install-php-extensions) fail now and then.
+          # Finished layers come from the build cache, so the retry only redoes the failed step.
           # shellcheck disable=SC2086 # TARGETS is intentionally split
-          bin/build.sh ${TARGETS}
+          bin/build.sh ${TARGETS} || {
+            echo "::warning::build of ${TARGETS} failed, retrying once in 60 s"
+            sleep 60
+            bin/build.sh ${TARGETS}
+          }
 
       - name: List tags
         run: |
